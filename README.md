@@ -1,54 +1,73 @@
-# 📊 Power BI Report – Customer & Sales Analysis
+📊 Power BI: Customer & Sales Intelligence Report
+A comprehensive Power BI dashboard analyzing sales performance, customer demographics, and distribution channel efficiency (E-shop vs. Brick-and-mortar stores). This project demonstrates data modeling, DAX measures, and interactive storytelling.
 
-Tento repozitář obsahuje Power BI projekt zaměřený na analýzu zákazníků, prodeje a kanálů distribuce (E-shop vs. Pobočky).
+🇬🇧 English Version
+🎯 Project Overview
+This report provides a 360-degree view of a retail business's health. It bridges the gap between raw CSV data and actionable business insights, focusing on revenue trends and customer behavior across different regions and sales channels.
 
----
+✨ Key Features & Pages
+Executive Summary: High-level overview of critical KPIs (Total Revenue, Customer Count, New Acquisitions).
 
-## 📂 Struktura repozitáře
-- `project_report.pbix` – hlavní Power BI report
-- `/data/` – složka s CSV soubory použitými pro načtení dat
-- `README.md` – tento popis projektu
+Channel Performance: Comparative analysis between E-shop and physical stores, including a geographic map of branches.
 
----
+Customer Demographics: Deep dive into age, gender, and loyalty status (New vs. Returning).
 
-## 📝 Popis reportu
-Report obsahuje několik stránek:
+Granular Insights: Detailed transaction tables with advanced filtering and sparkline visualizations for trend spotting.
 
-1. **Úvodní stránka** – přehled hlavních KPI (Revenue, Počet zákazníků, Noví zákazníci).
-2. **Dashboard** – vizualizace prodeje podle kanálů (E-shop / Pobočka), mapa poboček a trendy.
-3. **Zákazníci** – demografická analýza zákazníků (věk, pohlaví, noví vs. stávající).
-4. **Detailní data** – tabulkový přehled transakcí s možností filtrování a mikrografy.
+🛠️ Technical Details
+Tool: Power BI Desktop
 
----
+Data Sources: Structured CSV files (Customers, Sales, Stores, Products, Exchange Rates).
 
-## 🔧 Jak otevřít projekt
-1. Stáhni si repozitář (`Clone` nebo `Download ZIP`).
-2. Otevři soubor `project_report.pbix` v aplikaci **Power BI Desktop**.
-3. Pokud chceš obnovit data:
-   - Ujisti se, že složka `/data/` je ve stejném umístění.
-   - V Power Query zkontroluj, že cesty k CSV souborům sedí.  
-     (Pokud ne, bude potřeba upravit zdroje dat na nové cesty.)
+Data Modeling: Star schema implementation with a dedicated Date dimension.
 
----
+Logic: Custom DAX measures for calculating growth and performance indicators.
 
-## 📈 Použitá data
-Data jsou uložena v CSV souborech ve složce `/data/`.  
-Obsahují například:
-- `customer.csv` – seznam zákazníků (jméno, pohlaví, datum registrace, region)
-- `sales.csv` – informace o prodejích (datum, cena, množství, kanál)
-- `store.csv` – seznam poboček
-- `product.csv` – produkty
-- další podpůrné tabulky (orders, orderrows, currencyexchange, date …)
+🚀 How to View the Project
+Clone or download this repository.
 
-⚠️ Data slouží **pouze k demonstračním účelům**.
+Open project_report.pbix using Power BI Desktop.
 
----
+Note: If you wish to refresh data, ensure the /data/ folder path is correctly mapped in the Power Query editor. Otherwise, you can view the existing visuals with cached data.
 
-## 💡 Poznámky
-- Projekt je v **češtině**, ale obsahuje i některé **business termíny v angličtině** (Revenue, Customer Count…), které jsou v BI běžně používané.
-- Pokud otevřeš jen `.pbix` a neupravíš cesty k CSV, uvidíš **vizualizace s daty uloženými uvnitř souboru**.
+🇨🇿 Česká verze
+📌 Popis projektu
+Tento Power BI projekt se zaměřuje na komplexní analýzu prodejů a zákaznických dat. Sleduje výkonnost distribučních kanálů a pomáhá pochopit demografické složení zákaznické báze.
 
----
+✨ Klíčové metriky a vizualizace
+Revenue & Growth: Sledování vývoje tržeb v čase.
 
-## 👤 Autor Adam Seifert
-Vytvořeno jako cvičný projekt v Power BI.  
+Analýza kanálů: Srovnání úspěšnosti e-shopu oproti kamenným pobočkám.
+
+Segmentace zákazníků: Přehled o věku, pohlaví a loajalitě nakupujících.
+
+Datový model: Čistě navržený hvězdicový model pro efektivní výpočty.
+
+📈 Data Structure / Datová struktura
+The report is powered by a relational model consisting of:
+
+customer.csv – Demographic details and regions.
+
+sales.csv – Transactional data (quantities, prices, channels).
+
+store.csv & product.csv – Master data for dimensions.
+
+currencyexchange.csv – Supporting table for financial conversions.
+
+💡 Tip pro sekci "About" na GitHubu:
+Interactive Power BI dashboard for retail sales and customer analytics. Features Star schema modeling, DAX metrics, and multi-page business insights.
+
+🐍 Příklad DAX (v angličtině)
+Pokud máš v projektu nějaké zajímavé DAX vzorce, můžeš je do README přidat jako ukázku tvé práce s logikou:
+
+Fragment kódu
+
+// Calculate Year-over-Year Revenue Growth
+YoY Revenue Growth = 
+VAR CurrentYearRevenue = [Total Revenue]
+VAR LastYearRevenue = CALCULATE([Total Revenue], SAMEPERIODLASTYEAR('Date'[Date]))
+RETURN
+DIVIDE(CurrentYearRevenue - LastYearRevenue, LastYearRevenue, 0)
+👤 Autor / Author: Adam Seifert
+
+Kontakt: seifert.promotion@gmail.com
